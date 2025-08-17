@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopLite — Simple E‑commerce</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🛍️</span>
+        <h1 class="brand-name">ShopLite</h1>
+      </div>
+      <form id="searchForm" class="search" role="search" aria-label="Product search">
+        <input id="searchInput" type="search" placeholder="Search products…" autocomplete="off" />
+      </form>
+      <button id="cartButton" class="cart-button" aria-haspopup="dialog" aria-controls="cartDrawer" aria-expanded="false">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span id="cartCount" class="cart-count" aria-live="polite">0</span>
+        <span class="sr-only">Open cart</span>
+      </button>
+    </div>
+    <div class="toolbar container">
+      <label>
+        Category
+        <select id="categoryFilter">
+          <option value="all">All</option>
+        </select>
+      </label>
+      <label>
+        Sort
+        <select id="sortSelect">
+          <option value="popular">Most popular</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A → Z</option>
+          <option value="name-desc">Name: Z → A</option>
+        </select>
+      </label>
+      <label>
+        Price up to (₹)
+        <input id="priceCap" type="number" min="0" step="100" placeholder="No cap"/>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="productGrid" class="grid" aria-live="polite">
+      <!-- Products injected by JS -->
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-backdrop" data-action="close"></div>
+    <div class="drawer-panel" role="document" tabindex="-1">
+      <header class="drawer-header">
+        <h2 id="cartTitle">Your Cart</h2>
+        <button class="icon-btn" data-action="close" aria-label="Close cart">✕</button>
+      </header>
+      <div id="cartItems" class="cart-items">
+        <!-- Items injected -->
+      </div>
+      <footer class="drawer-footer">
+        <div class="totals">
+          <div><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+          <div><span>GST (18%)</span><strong id="tax">₹0</strong></div>
+          <div class="grand"><span>Total</span><strong id="total">₹0</strong></div>
+        </div>
+        <button id="checkoutBtn" class="primary-btn">Checkout</button>
+      </footer>
+    </div>
+  </aside>
+
+  <dialog id="checkoutDialog">
+    <form method="dialog" class="checkout-modal">
+      <h3>Order placed 🎉</h3>
+      <p>Thanks for shopping with ShopLite. A demo “checkout” cleared your cart.</p>
+      <button class="primary-btn">Close</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> ShopLite • Pure HTML/CSS/JS demo</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
